@@ -21,7 +21,9 @@
       resetFilterOnHide="true"
       [virtualScroll]="true"
       [virtualScrollItemSize]="40"
-      filterPlaceholder="Choose a {{ fieldName }}"
+      filterPlaceholder="Choose one or more {{
+        fieldName.replace('*', '').trim().toLowerCase()
+      }}"
       [showClear]="true"
       [metaKeySelection]="true"
       selectionMode="checkbox"

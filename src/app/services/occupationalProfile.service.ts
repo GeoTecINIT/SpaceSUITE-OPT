@@ -94,7 +94,7 @@ export class OccupationalProfileService {
     setError(
       'skills',
       profile.skills.length === 0 && profile.customSkills.length === 0,
-      'At least one skill is required.',
+      'At least one skill or custom skill is required.',
     );
 
     return errors;

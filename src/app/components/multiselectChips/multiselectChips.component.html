@@ -20,11 +20,9 @@
       [filter]="filter"
       resetFilterOnHide="true"
       (onFilter)="currentText = pmulti.filterValue || ''"
-      [filterPlaceHolder]="
-        allowCustom
-          ? 'Choose a ' + getSingularFieldName() + ' or specify a custom value'
-          : 'Choose a ' + getSingularFieldName()
-      "
+      filterPlaceHolder="Choose one or more {{
+        fieldName.replace('*', '').trim().toLowerCase()
+      }}"
       [showClear]="true"
       (onClear)="this.chipsChange.emit([])"
       optionValue="value"

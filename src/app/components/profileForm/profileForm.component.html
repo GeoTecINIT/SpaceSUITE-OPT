@@ -174,7 +174,7 @@
     <div class="xl:w-5">
       <multiselect-chips
         optionsSource="fields"
-        fieldName="Application Domain(s)"
+        fieldName="Application Domains"
         [(chips)]="fieldNames"
         [icon]="'pi pi-bookmark'"
         [allowCustom]="false"
@@ -252,11 +252,16 @@
         fieldName="Custom Skills"
         [icon]="'pi pi-book'"
         [(chips)]="profile.customSkills"
+        [error]="errorMap.get('skills') !== undefined"
         pTooltip="Custom skills specifically defined for the profile."
         tooltipPosition="top"
         showDelay="200"
         hideDelay="200"
       ></text-chips>
+
+      @if (errorMap.get("skills"); as error) {
+        <span class="danger text-xs font-italic">{{ error }}</span>
+      }
     }
   </div>
 

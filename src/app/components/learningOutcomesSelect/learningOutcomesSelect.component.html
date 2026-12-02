@@ -21,7 +21,12 @@
         resetFilterOnHide="true"
         [virtualScroll]="true"
         [virtualScrollItemSize]="40"
-        [filterPlaceholder]="'Choose a ' + fieldName"
+        [filterPlaceholder]="
+          treeSelectOptions.length === 0
+            ? 'Add BoK concepts first to see skills'
+            : 'Choose one or more ' +
+              fieldName.replace('*', '').trim().toLowerCase()
+        "
         [showClear]="true"
         [metaKeySelection]="true"
         selectionMode="checkbox"
